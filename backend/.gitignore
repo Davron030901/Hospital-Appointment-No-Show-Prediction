@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/raw/*.csv
+data/processed/*
+mlruns/
+.DS_Store
+
+# NOTE: models/*.joblib is deliberately NOT ignored.
+# Render builds the image from the git checkout, so the trained artifact has
+# to be committed or the deployed API starts with no model and answers 503.
+# At 1.6 MB that is acceptable; a larger model belongs in object storage or
+# a build-time training step instead.

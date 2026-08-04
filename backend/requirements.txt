@@ -1,0 +1,19 @@
+# Core modelling
+pandas==3.0.2
+numpy==2.4.4
+scikit-learn==1.8.0
+lightgbm==4.7.0
+joblib==1.5.3
+
+# API
+fastapi==0.141.1
+uvicorn[standard]==0.52.0
+pydantic==2.13.4
+
+# Experiment tracking (file-store backend, no server required)
+mlflow-skinny==3.14.0
+
+# Tests
+pytest==9.1.1
+pytest-cov==7.1.0
+httpx==0.28.1

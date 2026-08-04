@@ -1,0 +1,9 @@
+data/raw/*.csv
+data/processed/*
+mlruns/
+notebooks/
+tests/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

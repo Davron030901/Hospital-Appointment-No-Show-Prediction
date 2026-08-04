@@ -1,0 +1,25 @@
+# Prototype stack: the risk API plus the built dashboard.
+# Train the model before building -- the image bakes the artifact in:
+#   cd backend && python -m src.models.train
+services:
+  api:
+    build: ./backend
+    container_name: noshow-api
+    ports:
+      - "8000:8000"
+    environment:
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  dashboard:
+    build: ./frontend
+    container_name: noshow-dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_healthy

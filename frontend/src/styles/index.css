@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens
+
+   Palette: surgical theatre green. Scrubs and drapes are green because it is
+   the optical complement of blood red -- so it is the actual colour of the
+   clinical world, rather than the default healthcare sky-blue. The page sits
+   on a pale chart-paper green-grey; ink is a near-black with the same hue.
+
+   Risk colours are never used on their own. Every risk indicator in the UI
+   also carries a distinct glyph and a written label, so the interface still
+   works in greyscale and for colour-blind staff.
+   ========================================================================== */
+@theme {
+  --color-ink: #0b2422;
+  --color-ink-soft: #3c5b57;
+  --color-ink-faint: #718c87;
+
+  --color-paper: #eef2ef;
+  --color-surface: #ffffff;
+  --color-surface-sunk: #e5ebe7;
+
+  --color-theatre: #17453f;
+  --color-theatre-deep: #0e2f2b;
+  --color-theatre-light: #d9e5e0;
+
+  --color-rule: #c9d6d0;
+  --color-rule-soft: #dfe7e3;
+
+  --color-risk-high: #a33220;
+  --color-risk-high-soft: #f7e3de;
+  --color-risk-medium: #a8760f;
+  --color-risk-medium-soft: #f7ecd6;
+  --color-risk-low: #3e7c74;
+  --color-risk-low-soft: #dfeae7;
+
+  --color-focus: #0fa39b;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-card: 10px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+/* Numbers, times, IDs and percentages are set in mono so columns line up and
+   the readouts keep the texture of a clinical chart. */
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* ==========================================================================
+   Focus: visible on keyboard, quiet on mouse
+   ========================================================================== */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button,
+a,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Motion: one orchestrated entrance, nothing ambient
+   ========================================================================== */
+@keyframes rise {
+  from {
+    transform: scaleY(0.04);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -420px 0;
+  }
+  to {
+    background-position: 420px 0;
+  }
+}
+
+.animate-rise {
+  transform-origin: bottom;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.32s ease-out backwards;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.26s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.animate-slide-up {
+  animation: slide-up 0.26s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-sunk) 0%,
+    #f1f5f2 50%,
+    var(--color-surface-sunk) 100%
+  );
+  background-size: 840px 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Range input styled as the capacity handle on the triage ribbon. */
+.capacity-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+}
+
+.capacity-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-rule);
+}
+
+.capacity-range::-moz-range-track {
+  height: 2px;
+  background: var(--color-rule);
+}
+
+.capacity-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 26px;
+  margin-top: -12px;
+  border-radius: 3px;
+  background: var(--color-theatre);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 4px rgb(11 36 34 / 0.35);
+}
+
+.capacity-range::-moz-range-thumb {
+  width: 14px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--color-theatre);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 4px rgb(11 36 34 / 0.35);
+}

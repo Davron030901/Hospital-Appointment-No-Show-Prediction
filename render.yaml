@@ -1,0 +1,21 @@
+# Render Blueprint. From the Render dashboard: New → Blueprint → point at this
+# repository. Everything below is picked up automatically.
+services:
+  - type: web
+    name: noshow-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      # Set after the dashboard's first deploy, once its URL is known.
+      # Regex covers Vercel preview deployments, which get a fresh hostname
+      # on every push; the explicit list covers the production domain.
+      - key: CORS_ALLOW_ORIGINS
+        sync: false
+      - key: CORS_ALLOW_ORIGIN_REGEX
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"

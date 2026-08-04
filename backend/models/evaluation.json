@@ -1,0 +1,209 @@
+{
+  "test_window": {
+    "start": "2016-06-01",
+    "end": "2016-06-08"
+  },
+  "baselines": {
+    "majority_class_pr_auc": 0.1846,
+    "logistic_regression_pr_auc": 0.3195
+  },
+  "threshold_policy": {
+    "rule": "capacity-constrained: top 20% of the schedule flagged High",
+    "threshold_high": 0.3395,
+    "threshold_medium": 0.2375,
+    "fbeta_alternative": {
+      "beta": 2.0,
+      "threshold": 0.1419,
+      "precision": 0.2635,
+      "recall": 0.9805,
+      "flagged_share": 0.6868,
+      "true_positives": 4787,
+      "false_positives": 13380,
+      "false_negatives": 95,
+      "true_negatives": 8188,
+      "note": "Maximises recall but flags most of the schedule; kept as a sensitivity check, not used in production."
+    }
+  },
+  "model": {
+    "n": 26450,
+    "base_rate": 0.1846,
+    "pr_auc": 0.3612,
+    "pr_auc_lift_over_baseline": 1.957,
+    "roc_auc": 0.7477,
+    "brier": 0.1315,
+    "accuracy_note": "Reported for reference only; the majority-class baseline reaches ~81.5% accuracy without finding a single no-show.",
+    "threshold": 0.3395,
+    "precision": 0.3728,
+    "recall": 0.3277,
+    "flagged_share": 0.1623,
+    "true_positives": 1600,
+    "false_positives": 2692,
+    "false_negatives": 3282,
+    "true_negatives": 18876
+  },
+  "tiers": [
+    {
+      "tier": "High",
+      "appointments": 4292,
+      "share_of_all": 0.1623,
+      "actual_no_show_rate": 0.3728,
+      "captured_share_of_no_shows": 0.3277
+    },
+    {
+      "tier": "Medium",
+      "appointments": 7866,
+      "share_of_all": 0.2974,
+      "actual_no_show_rate": 0.2604,
+      "captured_share_of_no_shows": 0.4195
+    },
+    {
+      "tier": "Low",
+      "appointments": 14292,
+      "share_of_all": 0.5403,
+      "actual_no_show_rate": 0.0863,
+      "captured_share_of_no_shows": 0.2528
+    }
+  ],
+  "calibration": [
+    {
+      "bucket": "0%-10%",
+      "n": 7562,
+      "mean_predicted": 0.0027,
+      "actual": 0.0036
+    },
+    {
+      "bucket": "10%-20%",
+      "n": 5443,
+      "mean_predicted": 0.1679,
+      "actual": 0.1714
+    },
+    {
+      "bucket": "20%-30%",
+      "n": 6497,
+      "mean_predicted": 0.2545,
+      "actual": 0.2387
+    },
+    {
+      "bucket": "30%-40%",
+      "n": 6325,
+      "mean_predicted": 0.3411,
+      "actual": 0.3238
+    },
+    {
+      "bucket": "40%-50%",
+      "n": 414,
+      "mean_predicted": 0.4633,
+      "actual": 0.3889
+    },
+    {
+      "bucket": "50%-60%",
+      "n": 72,
+      "mean_predicted": 0.5689,
+      "actual": 0.3889
+    },
+    {
+      "bucket": "90%-100%",
+      "n": 137,
+      "mean_predicted": 0.9903,
+      "actual": 0.9781
+    }
+  ],
+  "fairness": {
+    "gender": [
+      {
+        "group": "F",
+        "n": 17315,
+        "base_rate": 0.1828,
+        "pr_auc": 0.3442,
+        "roc_auc": 0.7387,
+        "recall": 0.3122,
+        "flagged_share": 0.159
+      },
+      {
+        "group": "M",
+        "n": 9135,
+        "base_rate": 0.188,
+        "pr_auc": 0.3917,
+        "roc_auc": 0.7638,
+        "recall": 0.3564,
+        "flagged_share": 0.1685
+      }
+    ],
+    "age_band": [
+      {
+        "group": "0-12",
+        "n": 5021,
+        "base_rate": 0.1854,
+        "pr_auc": 0.3701,
+        "roc_auc": 0.7516,
+        "recall": 0.3899,
+        "flagged_share": 0.2103
+      },
+      {
+        "group": "13-25",
+        "n": 4073,
+        "base_rate": 0.2455,
+        "pr_auc": 0.4459,
+        "roc_auc": 0.7511,
+        "recall": 0.553,
+        "flagged_share": 0.3322
+      },
+      {
+        "group": "26-40",
+        "n": 5119,
+        "base_rate": 0.2032,
+        "pr_auc": 0.3622,
+        "roc_auc": 0.7408,
+        "recall": 0.3817,
+        "flagged_share": 0.2206
+      },
+      {
+        "group": "41-60",
+        "n": 7322,
+        "base_rate": 0.1683,
+        "pr_auc": 0.3075,
+        "roc_auc": 0.7173,
+        "recall": 0.1932,
+        "flagged_share": 0.0866
+      },
+      {
+        "group": "61-75",
+        "n": 3556,
+        "base_rate": 0.1322,
+        "pr_auc": 0.2129,
+        "roc_auc": 0.664,
+        "recall": 0.0532,
+        "flagged_share": 0.0208
+      },
+      {
+        "group": "76+",
+        "n": 1359,
+        "base_rate": 0.1538,
+        "pr_auc": 0.308,
+        "roc_auc": 0.7151,
+        "recall": 0.1148,
+        "flagged_share": 0.0338
+      }
+    ],
+    "scholarship": [
+      {
+        "group": "no",
+        "n": 23889,
+        "base_rate": 0.1819,
+        "pr_auc": 0.3498,
+        "roc_auc": 0.7426,
+        "recall": 0.3017,
+        "flagged_share": 0.1495
+      },
+      {
+        "group": "yes",
+        "n": 2561,
+        "base_rate": 0.2093,
+        "pr_auc": 0.4398,
+        "roc_auc": 0.781,
+        "recall": 0.5392,
+        "flagged_share": 0.2811
+      }
+    ]
+  }
+}
